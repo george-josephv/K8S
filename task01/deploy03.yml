@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-deploy-03
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: hashicorp
+  template:
+    metadata:
+      labels:
+        app: hashicorp
+    spec:
+      containers:
+        - name: hashicorp
+          image: hashicorp/http-echo
+          args:
+            - "-text=Hello from Hashicorp"
+          ports:
+            - containerPort: 5678

@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-deploy-01
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: gigabyte
+  template:
+    metadata:
+      labels:
+        app: gigabyte
+    spec:
+      containers:
+        - name: caddy
+          image: caddy:alpine
+
